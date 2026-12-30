@@ -368,7 +368,8 @@ impl<const SIZE: usize> StackVec<SIZE> {
     ///
     /// # Safety
     ///
-    /// Safe as long as `len` is less than `SIZE`.
+    /// Safe as long as `len <= SIZE`, `len <= u16::MAX as usize`, and all
+    /// elements in `0..len` are initialized.
     #[inline(always)]
     pub unsafe fn set_len(&mut self, len: usize) {
         debug_assert!(len <= u16::MAX as usize, "indexing must fit in 16 bits");
